@@ -1,0 +1,10 @@
+name: PR body policy (this repo)
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  policy:
+    uses: ./.github/workflows/pr-body-policy.yml

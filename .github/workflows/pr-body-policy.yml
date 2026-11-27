@@ -1,0 +1,25 @@
+name: PR body policy
+on:
+  workflow_call:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Require user story and Production QA in PR body
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          BODY=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}" --jq .body)
+          if ! printf '%s' "$BODY" | grep -qiE 'As an? [^,\n]+, I want [^,\n]+, so that .+'; then
+            echo "::error::PR body must open with a user story: As a …, I want …, so that …"
+            exit 1
+          fi
+          if ! printf '%s' "$BODY" | grep -qi 'Production QA'; then
+            echo "::error::PR body must include a Production QA step (name what is verified live, by whom, and the result, or why not prod)."
+            exit 1
+          fi
+          echo "PR body policy: ok"
