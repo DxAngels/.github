@@ -6,20 +6,8 @@ GitHub applies these defaults to repositories in the organization that do not de
 
 ## Pull request template
 
-`PULL_REQUEST_TEMPLATE.md` asks authors to open with a user story (`As a …, I want …, so that …`) and to include an explicit **Production QA** step.
-
-## CI
-
-`.github/workflows/pr-body-policy.yml` is a reusable workflow. In each private repo, add a thin caller:
-
-```yaml
-jobs:
-  pr-body-policy:
-    uses: mujtaba3B/.github/.github/workflows/pr-body-policy.yml@main
-```
-
-Org setting: **Settings → Actions → General → Access** must allow reusable workflows from this repo to private repos in the org.
+`PULL_REQUEST_TEMPLATE.md` suggests opening with a user story (`As a …, I want …, so that …`) and including a **Production QA** step. Nothing checks for either.
 
 ## `/ship` and `/qa:qa-plan`
 
-gstack `/ship` (pr-body section) and `/qa:qa-plan` should emit the same user-story lead and Production QA checkbox. See `docs/ship-qa-alignment.md` in this repo.
+gstack `/ship` (pr-body section) and `/qa:qa-plan` can use the same user-story lead and Production QA checkbox. See `docs/ship-qa-alignment.md` in this repo.
